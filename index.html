@@ -5,6 +5,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Yearly Ritual | Planning Canvas</title>
+    <!-- Add favicon to prevent 404 errors -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,6 +31,8 @@
         transition: background-color 0.4s ease, color 0.4s ease;
         margin: 0;
         padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .handwritten {
@@ -37,9 +41,13 @@
       .hand-title {
         font-family: var(--heading-font);
       }
+      
+      /* Use a Data URI for the paper texture to prevent CORS errors during html2canvas export */
       .paper-texture {
-        background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+        background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9Px7AAAACHRSTlMA78f35+/v56YPh7YAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAA6SURBVDjLY2AYBaNgFIyCUTAqGEZBcICBAU6pAsXpAsVpAsXpAsVpAsXpAsVpAsXpAsVpAsXpAsWpAsUAnmYCP786398AAAAASUVORK5CYII=");
+        background-repeat: repeat;
       }
+
       .rough-border {
         border: var(--border-width) solid var(--border-color);
         border-radius: var(--border-radius);
@@ -82,16 +90,12 @@
           display: none !important;
         }
         body {
-          background-color: white !important;
-          background-image: none !important;
-          color: black !important;
+          background-color: var(--bg-paper) !important;
+          color: var(--text-main) !important;
         }
         .rough-border {
-          border-width: 1px !important;
-          border-color: #000 !important;
-        }
-        .paper-texture {
-          background-image: none !important;
+          border-width: var(--border-width) !important;
+          border-color: var(--border-color) !important;
         }
       }
     </style>
@@ -108,7 +112,6 @@
 </head>
   <body>
     <div id="root"></div>
-    <!-- This script tag is essential for the browser to run your React code -->
     <script type="module" src="./index.tsx"></script>
   </body>
 </html>

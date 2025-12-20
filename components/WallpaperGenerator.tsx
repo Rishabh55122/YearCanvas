@@ -42,6 +42,7 @@ const WallpaperGenerator: React.FC<WallpaperGeneratorProps> = ({ data, onClose }
       const canvas = await html2canvas(previewRef.current, {
         scale: 2,
         useCORS: true,
+        // Enforce the current background color instead of forcing white
         backgroundColor: config.isDarkMode ? '#1a1a1a' : '#fdfcf0',
       });
       
@@ -236,110 +237,114 @@ const WallpaperGenerator: React.FC<WallpaperGeneratorProps> = ({ data, onClose }
       <div className="flex-1 p-6 md:p-16 flex items-center justify-center overflow-auto bg-gray-200/50 paper-texture">
         <div 
           ref={previewRef}
-          className={`${getAspectRatio()} ${getMaxWidth()} w-full bg-[var(--bg-paper)] shadow-[0_40px_100px_rgba(0,0,0,0.2)] relative ${getPlacementClass()} overflow-hidden transition-all duration-700 paper-texture`}
+          className={`${getAspectRatio()} ${getMaxWidth()} w-full relative shadow-[0_40px_100px_rgba(0,0,0,0.2)] overflow-hidden transition-all duration-700`}
           style={{ 
-            backgroundColor: config.isDarkMode ? '#1a1a1a' : 'var(--bg-paper)',
-            color: config.isDarkMode ? '#f5f5f5' : 'var(--text-main)',
+            backgroundColor: config.isDarkMode ? '#1a1a1a' : '#fdfcf0',
             textAlign: config.placement === 'left' ? 'left' : config.placement === 'right' ? 'right' : 'center'
           }}
         >
-          {/* Safe Zones for Mobile */}
-          {config.device === 'mobile' && (
-             <div className="absolute top-10 w-full px-10 flex justify-between items-center opacity-20 pointer-events-none">
-               <div className="text-3xl font-black tracking-tighter">12:30</div>
-               <div className="flex gap-1.5">
-                 <div className="w-5 h-5 rounded-full border-2 border-current" />
-                 <div className="w-5 h-1.5 rounded-full bg-current" />
-               </div>
-             </div>
-          )}
-
-          <div className={`w-full px-10 space-y-6 z-10 ${config.placement === 'left' || config.placement === 'right' ? 'max-w-md' : 'max-w-2xl'}`}>
-            
-            {/* Custom Text / Reminder */}
-            {config.visibleSections.customMessage && config.customText && (
-              <div className={`space-y-1 transition-all duration-500 ${config.primaryFocus === 'message' ? 'scale-110 mb-8' : 'opacity-60'}`}>
-                <span className="text-[8px] uppercase tracking-[0.2em] font-black opacity-30">A Reminder</span>
-                <p className={`handwritten leading-tight ${config.primaryFocus === 'message' ? 'text-4xl italic font-bold' : 'text-xl'}`}>
-                  "{config.customText}"
-                </p>
-                {config.primaryFocus === 'message' && <div className="h-1 w-12 bg-current opacity-30 mx-auto mt-2" />}
-              </div>
-            )}
-
-            {/* Theme Section */}
-            {config.visibleSections.theme && data.theme && (
-              <div className={`space-y-1 transition-all duration-700 ${config.primaryFocus === 'theme' ? 'scale-125 my-10' : ''}`}>
-                {!config.hideTitles && <span className="text-[8px] uppercase tracking-[0.3em] font-black opacity-20">My Year of</span>}
-                <h1 className={`hand-title font-black leading-none break-words ${config.primaryFocus === 'theme' ? 'text-6xl md:text-8xl' : 'text-3xl md:text-5xl opacity-80'}`}>
-                  {data.theme}
-                </h1>
-                {config.visibleSections.anchors && data.themeAnchor && config.tone === 'expressive' && (
-                  <div className="flex justify-center mt-2 scale-50 opacity-40 group">
-                    <MemoryAnchorView anchor={data.themeAnchor} compact onEdit={()=>{}} onRemove={()=>{}} />
-                  </div>
-                )}
-                <div className="flex justify-center gap-1 opacity-10 py-2">
-                  <Doodles.Star /> <Doodles.Heart />
-                </div>
-              </div>
-            )}
-
-            {/* Priorities Section */}
-            {config.visibleSections.priorities && data.priorities.some(p => p.trim()) && (
-              <div className={`space-y-3 transition-all duration-500 ${config.primaryFocus === 'priorities' ? 'scale-110 my-8' : 'opacity-70'}`}>
-                {!config.hideTitles && <span className="text-[8px] uppercase tracking-[0.2em] font-black opacity-30">Intentions</span>}
-                <div className={`flex flex-col gap-1.5 ${config.placement === 'center' ? 'items-center' : config.placement === 'left' ? 'items-start' : 'items-end'}`}>
-                  {data.priorities.filter(p => p.trim()).map((p, i) => (
-                    <div key={i} className={`handwritten border-b border-current/10 pb-1 max-w-full truncate px-2 ${config.primaryFocus === 'priorities' ? 'text-2xl md:text-3xl font-bold' : 'text-lg md:text-xl'}`}>
-                      {p}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Not Doing Section */}
-            {config.visibleSections.notDoing && data.notDoing.some(d => d.trim()) && (
-              <div className="opacity-40 animate-fadeIn">
-                {!config.hideTitles && <span className="text-[8px] uppercase tracking-[0.1em] font-black opacity-30">Leaving Behind</span>}
-                <div className="handwritten text-sm italic truncate mt-1">
-                  {data.notDoing.filter(d => d.trim()).slice(0, 2).join(' • ')}
-                </div>
-              </div>
-            )}
-
-            {/* Energy Section */}
-            {config.visibleSections.energyGivers && data.energyMap.givesEnergy.some(e => e.trim()) && (
-              <div className="opacity-30 flex items-center gap-4 justify-center py-4">
-                 <div className="h-px bg-current flex-1 opacity-10" />
-                 <span className="text-[7px] font-black uppercase tracking-widest whitespace-nowrap">Rooted in Energy</span>
-                 <div className="h-px bg-current flex-1 opacity-10" />
-              </div>
-            )}
-
-            {/* Letter Section */}
-            {config.visibleSections.letter && data.letter && (
-              <div className="mt-6 pt-6 border-t border-current/5 max-w-xs mx-auto animate-fadeIn">
-                 <p className="handwritten text-md italic opacity-25 line-clamp-3">
-                   "{data.letter}"
-                 </p>
-              </div>
-            )}
-          </div>
-
-          {/* Device Footer */}
-          <div className={`absolute bottom-6 w-full text-[7px] uppercase tracking-[0.5em] font-black opacity-10 ${config.placement === 'left' ? 'left-10 text-left' : config.placement === 'right' ? 'right-10 text-right' : 'text-center'}`}>
-            {new Date().getFullYear() + 1} Ritual
-          </div>
+          {/* Dedicated Background Layer for Export Consistency */}
+          <div className="absolute inset-0 paper-texture opacity-100 pointer-events-none z-0" />
           
-          {/* Subtle Tone Accents */}
-          {config.tone === 'expressive' && (
-            <>
-              <div className="absolute -top-10 -left-10 w-40 h-40 bg-current opacity-[0.02] rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute -bottom-10 -right-10 w-60 h-60 bg-current opacity-[0.03] rounded-full blur-3xl pointer-events-none" />
-            </>
-          )}
+          <div className={`${getPlacementClass()} relative w-full h-full z-10`} style={{ color: config.isDarkMode ? '#f5f5f5' : 'var(--text-main)' }}>
+            {/* Safe Zones for Mobile */}
+            {config.device === 'mobile' && (
+              <div className="absolute top-10 w-full px-10 flex justify-between items-center opacity-20 pointer-events-none">
+                <div className="text-3xl font-black tracking-tighter">12:30</div>
+                <div className="flex gap-1.5">
+                  <div className="w-5 h-5 rounded-full border-2 border-current" />
+                  <div className="w-5 h-1.5 rounded-full bg-current" />
+                </div>
+              </div>
+            )}
+
+            <div className={`w-full px-10 space-y-6 ${config.placement === 'left' || config.placement === 'right' ? 'max-w-md' : 'max-w-2xl'}`}>
+              
+              {/* Custom Text / Reminder */}
+              {config.visibleSections.customMessage && config.customText && (
+                <div className={`space-y-1 transition-all duration-500 ${config.primaryFocus === 'message' ? 'scale-110 mb-8' : 'opacity-60'}`}>
+                  <span className="text-[8px] uppercase tracking-[0.2em] font-black opacity-30">A Reminder</span>
+                  <p className={`handwritten leading-tight ${config.primaryFocus === 'message' ? 'text-4xl italic font-bold' : 'text-xl'}`}>
+                    "{config.customText}"
+                  </p>
+                  {config.primaryFocus === 'message' && <div className="h-1 w-12 bg-current opacity-30 mx-auto mt-2" />}
+                </div>
+              )}
+
+              {/* Theme Section */}
+              {config.visibleSections.theme && data.theme && (
+                <div className={`space-y-1 transition-all duration-700 ${config.primaryFocus === 'theme' ? 'scale-125 my-10' : ''}`}>
+                  {!config.hideTitles && <span className="text-[8px] uppercase tracking-[0.3em] font-black opacity-20">My Year of</span>}
+                  <h1 className={`hand-title font-black leading-none break-words ${config.primaryFocus === 'theme' ? 'text-6xl md:text-8xl' : 'text-3xl md:text-5xl opacity-80'}`}>
+                    {data.theme}
+                  </h1>
+                  {config.visibleSections.anchors && data.themeAnchor && config.tone === 'expressive' && (
+                    <div className="flex justify-center mt-2 scale-50 opacity-40 group">
+                      <MemoryAnchorView anchor={data.themeAnchor} compact onEdit={()=>{}} onRemove={()=>{}} />
+                    </div>
+                  )}
+                  <div className="flex justify-center gap-1 opacity-10 py-2">
+                    <Doodles.Star /> <Doodles.Heart />
+                  </div>
+                </div>
+              )}
+
+              {/* Priorities Section */}
+              {config.visibleSections.priorities && data.priorities.some(p => p.trim()) && (
+                <div className={`space-y-3 transition-all duration-500 ${config.primaryFocus === 'priorities' ? 'scale-110 my-8' : 'opacity-70'}`}>
+                  {!config.hideTitles && <span className="text-[8px] uppercase tracking-[0.2em] font-black opacity-30">Intentions</span>}
+                  <div className={`flex flex-col gap-1.5 ${config.placement === 'center' ? 'items-center' : config.placement === 'left' ? 'items-start' : 'items-end'}`}>
+                    {data.priorities.filter(p => p.trim()).map((p, i) => (
+                      <div key={i} className={`handwritten border-b border-current/10 pb-1 max-w-full truncate px-2 ${config.primaryFocus === 'priorities' ? 'text-2xl md:text-3xl font-bold' : 'text-lg md:text-xl'}`}>
+                        {p}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Not Doing Section */}
+              {config.visibleSections.notDoing && data.notDoing.some(d => d.trim()) && (
+                <div className="opacity-40 animate-fadeIn">
+                  {!config.hideTitles && <span className="text-[8px] uppercase tracking-[0.1em] font-black opacity-30">Leaving Behind</span>}
+                  <div className="handwritten text-sm italic truncate mt-1">
+                    {data.notDoing.filter(d => d.trim()).slice(0, 2).join(' • ')}
+                  </div>
+                </div>
+              )}
+
+              {/* Energy Section */}
+              {config.visibleSections.energyGivers && data.energyMap.givesEnergy.some(e => e.trim()) && (
+                <div className="opacity-30 flex items-center gap-4 justify-center py-4">
+                  <div className="h-px bg-current flex-1 opacity-10" />
+                  <span className="text-[7px] font-black uppercase tracking-widest whitespace-nowrap">Rooted in Energy</span>
+                  <div className="h-px bg-current flex-1 opacity-10" />
+                </div>
+              )}
+
+              {/* Letter Section */}
+              {config.visibleSections.letter && data.letter && (
+                <div className="mt-6 pt-6 border-t border-current/5 max-w-xs mx-auto animate-fadeIn">
+                  <p className="handwritten text-md italic opacity-25 line-clamp-3">
+                    "{data.letter}"
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Device Footer */}
+            <div className={`absolute bottom-6 w-full text-[7px] uppercase tracking-[0.5em] font-black opacity-10 ${config.placement === 'left' ? 'left-10 text-left' : config.placement === 'right' ? 'right-10 text-right' : 'text-center'}`}>
+              {new Date().getFullYear() + 1} Ritual
+            </div>
+            
+            {/* Subtle Tone Accents */}
+            {config.tone === 'expressive' && (
+              <>
+                <div className="absolute -top-10 -left-10 w-40 h-40 bg-current opacity-[0.02] rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute -bottom-10 -right-10 w-60 h-60 bg-current opacity-[0.03] rounded-full blur-3xl pointer-events-none" />
+              </>
+            )}
+          </div>
         </div>
       </div>
     </div>
