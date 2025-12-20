@@ -98,7 +98,8 @@
   <script type="importmap">
 {
   "imports": {
-    "react": "https://esm.sh/react@^19.2.3",
+    "react": "https://esm.sh/react@19.2.3",
+    "react-dom/client": "https://esm.sh/react-dom@19.2.3/client",
     "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
     "react/": "https://esm.sh/react@^19.2.3/"
   }
@@ -107,5 +108,7 @@
 </head>
   <body>
     <div id="root"></div>
+    <!-- This script tag is essential for the browser to run your React code -->
+    <script type="module" src="./index.tsx"></script>
   </body>
 </html>
