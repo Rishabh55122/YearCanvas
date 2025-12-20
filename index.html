@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yearly Ritual | Planning Canvas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Patrick+Hand&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Quicksand:wght@300..700&family=Indie+Flower&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-paper: #fdfcf0;
+        --text-main: #333;
+        --border-color: #333;
+        --accent-color: rgba(255, 255, 0, 0.3);
+        --heading-font: 'Patrick Hand', cursive;
+        --body-font: 'Caveat', cursive;
+        --border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+        --border-width: 2px;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-paper);
+        color: var(--text-main);
+        transition: background-color 0.4s ease, color 0.4s ease;
+        margin: 0;
+        padding: 0;
+      }
+
+      .handwritten {
+        font-family: var(--body-font);
+      }
+      .hand-title {
+        font-family: var(--heading-font);
+      }
+      .paper-texture {
+        background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+      }
+      .rough-border {
+        border: var(--border-width) solid var(--border-color);
+        border-radius: var(--border-radius);
+      }
+      .marker-highlight {
+        background: var(--accent-color);
+        border-radius: 4px;
+      }
+      textarea, input {
+        color: inherit;
+        background: transparent;
+      }
+      textarea:focus, input:focus {
+        outline: none;
+      }
+      
+      /* Animation for style transitions */
+      .canvas-container * {
+        transition: border-color 0.3s ease, background-color 0.3s ease, border-radius 0.4s ease;
+      }
+
+      @keyframes slideInRight {
+        from { transform: translateX(100%); }
+        to { transform: translateX(0); }
+      }
+      .animate-slideInRight {
+        animation: slideInRight 0.3s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .animate-fadeIn {
+        animation: fadeIn 0.4s ease-out;
+      }
+
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background-color: white !important;
+          background-image: none !important;
+          color: black !important;
+        }
+        .rough-border {
+          border-width: 1px !important;
+          border-color: #000 !important;
+        }
+        .paper-texture {
+          background-image: none !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
