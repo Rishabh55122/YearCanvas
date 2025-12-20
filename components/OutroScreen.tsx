@@ -1,17 +1,15 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 
 interface OutroScreenProps {
   onBack: () => void;
   onReset: () => void;
   onOpenWallpaper: () => void;
+  onDownloadImages: () => void;
+  isExporting: boolean;
 }
 
-const OutroScreen: React.FC<OutroScreenProps> = ({ onBack, onReset, onOpenWallpaper }) => {
-  const handlePrint = () => {
-    window.print();
-  };
-
+const OutroScreen: React.FC<OutroScreenProps> = ({ onBack, onReset, onOpenWallpaper, onDownloadImages, isExporting }) => {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-8 text-center animate-fadeIn no-print">
       <div className="max-w-xl bg-white p-12 rough-border shadow-2xl relative">
@@ -29,15 +27,17 @@ const OutroScreen: React.FC<OutroScreenProps> = ({ onBack, onReset, onOpenWallpa
         
         <div className="space-y-4">
           <button 
-            onClick={handlePrint}
-            className="w-full bg-gray-800 text-white px-8 py-4 rounded-full hand-title text-2xl hover:bg-black transition-all shadow-lg"
+            onClick={onDownloadImages}
+            disabled={isExporting}
+            className={`w-full bg-gray-900 text-white px-8 py-4 rounded-full hand-title text-2xl hover:bg-black transition-all shadow-lg flex items-center justify-center gap-2 ${isExporting ? 'opacity-50 cursor-wait' : ''}`}
           >
-            Print my Canvas (PDF)
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            {isExporting ? 'Generating Bundle...' : 'Download Year Pages (5 Images)'}
           </button>
 
           <button 
             onClick={onOpenWallpaper}
-            className="w-full bg-yellow-50 text-gray-800 border-2 border-yellow-200 px-8 py-4 rounded-full hand-title text-2xl hover:bg-yellow-100 transition-all flex items-center justify-center gap-2"
+            className="w-full bg-white border-2 border-gray-100 text-gray-800 px-8 py-4 rounded-full hand-title text-2xl hover:bg-gray-50 transition-all flex items-center justify-center gap-2"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             Use as Wallpaper

@@ -7,6 +7,7 @@ import Canvas from './components/Canvas';
 import OutroScreen from './components/OutroScreen';
 import StyleSelector from './components/StyleSelector';
 import WallpaperGenerator from './components/WallpaperGenerator';
+import { ExportBundle } from './components/ExportBundle';
 
 const STORAGE_KEY = 'yearly_canvas_data';
 
@@ -15,6 +16,7 @@ const App: React.FC = () => {
   const [data, setData] = useState<CanvasData>(getInitialData());
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [isStylePanelOpen, setIsStylePanelOpen] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
 
   // Load data on mount
   useEffect(() => {
@@ -71,6 +73,7 @@ const App: React.FC = () => {
   const handleBackToCanvas = () => setAppState(AppState.CANVAS);
   const handleOpenWallpaper = () => setAppState(AppState.WALLPAPER);
   const handleCloseWallpaper = () => setAppState(AppState.OUTRO);
+  const handleTriggerExport = () => setIsExporting(true);
 
   return (
     <div className="min-h-screen paper-texture selection:bg-yellow-200 canvas-container">
@@ -94,12 +97,19 @@ const App: React.FC = () => {
             onBack={handleBackToCanvas} 
             onReset={() => setShowResetConfirm(true)} 
             onOpenWallpaper={handleOpenWallpaper}
+            onDownloadImages={handleTriggerExport}
+            isExporting={isExporting}
           />
         </div>
       )}
 
       {appState === AppState.WALLPAPER && (
         <WallpaperGenerator data={data} onClose={handleCloseWallpaper} />
+      )}
+
+      {/* Hidden Export Engine */}
+      {isExporting && (
+        <ExportBundle data={data} onComplete={() => setIsExporting(false)} />
       )}
 
       {/* Style Sidebar */}
@@ -117,7 +127,7 @@ const App: React.FC = () => {
       {/* Custom Reset Modal */}
       {showResetConfirm && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm no-print animate-fadeIn">
-          <div className="bg-white p-8 rough-border max-w-sm w-full shadow-2xl transform -rotate-1">
+          <div className="bg-white p-8 rough-border max-sm w-full shadow-2xl transform -rotate-1">
             <h3 className="hand-title text-3xl font-bold mb-4 text-gray-800">Are you sure?</h3>
             <p className="text-gray-600 mb-8">This will permanently clear your entire planning ritual. You cannot undo this.</p>
             <div className="flex flex-col gap-3">
