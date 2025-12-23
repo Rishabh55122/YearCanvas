@@ -17,6 +17,11 @@ export const STYLE_PRESETS: Record<ThemePreset, { bg: string; text: string; bord
   earthy: { bg: '#f5f2ed', text: '#4a443f', border: '#6b5e51', accent: 'rgba(162, 123, 92, 0.2)' },
   night: { bg: '#1a1a1a', text: '#f5f5f5', border: '#555', accent: 'rgba(255, 255, 255, 0.1)' },
   playful: { bg: '#fffdfd', text: '#5d4e6d', border: '#d8a7b1', accent: 'rgba(255, 182, 193, 0.3)' },
+  // Power Themes
+  shadow: { bg: '#0d0d0d', text: '#e0e0e0', border: '#333', accent: 'rgba(0, 255, 204, 0.2)' },
+  resolve: { bg: '#f2e9d9', text: '#1a1a1a', border: '#b03030', accent: 'rgba(176, 48, 48, 0.1)' },
+  limit: { bg: '#ffffff', text: '#111', border: '#ff4500', accent: 'rgba(255, 69, 0, 0.2)' },
+  calm: { bg: '#1e2029', text: '#a9b1d6', border: '#414868', accent: 'rgba(122, 162, 247, 0.15)' },
 };
 
 export const TYPOGRAPHY_PRESETS = {
@@ -24,6 +29,8 @@ export const TYPOGRAPHY_PRESETS = {
   serif: { heading: "'EB Garamond', serif", body: "'EB Garamond', serif" },
   modern: { heading: "'Quicksand', sans-serif", body: "'Quicksand', sans-serif" },
   sketch: { heading: "'Indie Flower', cursive", body: "'Indie Flower', cursive" },
+  power: { heading: "'Bebas Neue', sans-serif", body: "'Inter', sans-serif" },
+  calligraphy: { heading: "'Zhi Mang Xing', cursive", body: "'Indie Flower', cursive" },
 };
 
 export const BORDER_PRESETS = {
@@ -31,6 +38,7 @@ export const BORDER_PRESETS = {
   clean: '12px',
   sketchy: '4px 10px 3px 12px/12px 3px 10px 4px',
   minimal: '0px',
+  thick: '2px 8px 1px 12px/15px 2px 20px 4px',
 };
 
 export const ANCHOR_ICONS = ['⚓', '🌸', '✨', '🌿', '🕯️', '🕊️', '🏠', '⛰️', '🌊'];

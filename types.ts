@@ -19,12 +19,12 @@ export interface EnergyMap {
   drainsEnergy: string[];
 }
 
-export type ThemePreset = 'warm' | 'cool' | 'earthy' | 'night' | 'playful';
+export type ThemePreset = 'warm' | 'cool' | 'earthy' | 'night' | 'playful' | 'shadow' | 'resolve' | 'limit' | 'calm';
 
 export interface CanvasStyle {
   preset: ThemePreset;
-  typography: 'handwritten' | 'serif' | 'modern' | 'sketch';
-  borderStyle: 'rough' | 'clean' | 'sketchy' | 'minimal';
+  typography: 'handwritten' | 'serif' | 'modern' | 'sketch' | 'power' | 'calligraphy';
+  borderStyle: 'rough' | 'clean' | 'sketchy' | 'minimal' | 'thick';
 }
 
 export type WallpaperDevice = 'desktop' | 'mobile' | 'tablet';
