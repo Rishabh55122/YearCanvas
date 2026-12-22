@@ -1,115 +1,38 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yearly Ritual | Planning Canvas</title>
-    <!-- Add favicon to prevent 404 errors -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Patrick+Hand&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Quicksand:wght@300..700&family=Indie+Flower&family=Inter:wght@400;500;600;800&family=Bebas+Neue&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        --bg-paper: #fdfcf0;
-        --text-main: #333;
-        --border-color: #333;
-        --accent-color: rgba(255, 255, 0, 0.3);
-        --heading-font: 'Patrick Hand', cursive;
-        --body-font: 'Caveat', cursive;
-        --border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
-        --border-width: 2px;
-      }
-
-      body {
-        font-family: 'Inter', sans-serif;
-        background-color: var(--bg-paper);
-        color: var(--text-main);
-        transition: background-color 0.4s ease, color 0.4s ease;
-        margin: 0;
-        padding: 0;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-
-      .handwritten {
-        font-family: var(--body-font);
-      }
-      .hand-title {
-        font-family: var(--heading-font);
-      }
-      
-      /* Use a Data URI for the paper texture to prevent CORS errors during html2canvas export */
-      .paper-texture {
-        background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9Px7AAAACHRSTlMA78f35+/v56YPh7YAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAA6SURBVDjLY2AYBaNgFIyCUTAqGEZBcICBAU6pAsXpAsVpAsXpAsVpAsXpAsVpAsXpAsVpAsXpAsWpAsUAnmYCP786398AAAAASUVORK5CYII=");
-        background-repeat: repeat;
-      }
-
-      .rough-border {
-        border: var(--border-width) solid var(--border-color);
-        border-radius: var(--border-radius);
-      }
-      .marker-highlight {
-        background: var(--accent-color);
-        border-radius: 4px;
-      }
-      textarea, input {
-        color: inherit;
-        background: transparent;
-      }
-      textarea:focus, input:focus {
-        outline: none;
-      }
-      
-      /* Animation for style transitions */
-      .canvas-container * {
-        transition: border-color 0.3s ease, background-color 0.3s ease, border-radius 0.4s ease;
-      }
-
-      @keyframes slideInRight {
-        from { transform: translateX(100%); }
-        to { transform: translateX(0); }
-      }
-      .animate-slideInRight {
-        animation: slideInRight 0.3s ease-out;
-      }
-
-      @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      .animate-fadeIn {
-        animation: fadeIn 0.4s ease-out;
-      }
-
-      @media print {
-        .no-print {
-          display: none !important;
-        }
-        body {
-          background-color: var(--bg-paper) !important;
-          color: var(--text-main) !important;
-        }
-        .rough-border {
-          border-width: var(--border-width) !important;
-          border-color: var(--border-color) !important;
-        }
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@19.2.3",
-    "react-dom/client": "https://esm.sh/react-dom@19.2.3/client",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/"
-  }
-}
-</script>
-</head>
+    <title>YearCanvas — Design your year, gently</title>
+    <meta
+      name="description"
+      content="YearCanvas is a calm, private yearly-planning canvas. Reflect on the past year, choose a theme and a few priorities, and keep it close as pages or wallpaper. No signup, no cloud — your plan stays in your browser."
+    />
+    <meta name="theme-color" content="#fdfcf0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="YearCanvas — Design your year, gently" />
+    <meta
+      property="og:description"
+      content="A quiet 15–20 minute ritual to reflect on the past year and shape the next one. No signup. Your data stays in your browser."
+    />
+    <meta property="og:url" content="https://year-canvas.vercel.app/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="YearCanvas — Design your year, gently" />
+    <meta
+      name="twitter:description"
+      content="A quiet 15–20 minute ritual to reflect on the past year and shape the next one. No signup. Your data stays in your browser."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%23fdfcf0' stroke='%232f2a1e' stroke-width='4'/%3E%3Cpath d='M18 20l14 16 14-16M32 36v14' fill='none' stroke='%232f2a1e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Patrick+Hand&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Quicksand:wght@300..700&family=Indie+Flower&family=Inter:wght@400;500;600;800&family=Bebas+Neue&family=Zhi+Mang+Xing&display=swap"
+      rel="stylesheet"
+    />
+  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="./index.tsx"></script>

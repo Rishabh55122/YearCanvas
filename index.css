@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme tokens as RGB triplets. App.tsx rewrites these variables from
+ * STYLE_PRESETS whenever the preset changes; the values below are the
+ * default "warm" theme so first paint is already correct.
+ * Tailwind colours (bg-paper, bg-card, text-ink, ...) read these.
+ */
+:root {
+  --paper-rgb: 253 252 240;
+  --card-rgb: 255 255 255;
+  --card-muted-rgb: 243 237 216;
+  --ink-rgb: 47 42 30;
+  --ink-muted-rgb: 93 84 61;
+  --line-rgb: 138 125 92;
+  --accent-rgb: 47 42 30;
+  --on-accent-rgb: 253 252 240;
+  --danger-rgb: 179 38 30;
+  --on-danger-rgb: 255 255 255;
+  --highlight: rgba(255, 213, 79, 0.45);
+  --heading-font: 'Patrick Hand', cursive;
+  --body-font: 'Caveat', cursive;
+  --border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  --border-width: 2px;
+  color-scheme: light;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: rgb(var(--paper-rgb));
+  color: rgb(var(--ink-rgb));
+  transition: background-color 0.4s ease, color 0.4s ease;
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+::selection {
+  background: var(--highlight);
+}
+
+.handwritten {
+  font-family: var(--body-font);
+}
+.hand-title {
+  font-family: var(--heading-font);
+}
+
+/* Paper grain as a data URI so html2canvas export never hits CORS. */
+.paper-texture {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9Px7AAAACHRSTlMA78f35+/v56YPh7YAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAA6SURBVDjLY2AYBaNgFIyCUTAqGEZBcICBAU6pAsXpAsVpAsXpAsVpAsXpAsVpAsXpAsVpAsXpAsVpAsWpAsUAnmYCP786398AAAAASUVORK5CYII=");
+  background-repeat: repeat;
+}
+
+.rough-border {
+  border: var(--border-width) solid rgb(var(--line-rgb));
+  border-radius: var(--border-radius);
+}
+
+.marker-highlight {
+  background: var(--highlight);
+  border-radius: 4px;
+  padding: 0 0.15em;
+}
+
+textarea,
+input,
+select {
+  color: inherit;
+}
+textarea::placeholder,
+input::placeholder {
+  color: rgb(var(--ink-muted-rgb));
+  opacity: 0.85;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent-rgb));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+textarea:focus,
+input:focus {
+  outline: none;
+}
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgb(var(--accent-rgb));
+  outline-offset: 1px;
+}
+
+.canvas-container * {
+  transition: border-color 0.3s ease, background-color 0.3s ease, border-radius 0.4s ease;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.animate-slideInRight {
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slideInRight,
+  .animate-fadeIn {
+    animation: none;
+  }
+  .canvas-container * {
+    transition: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background-color: rgb(var(--paper-rgb)) !important;
+    color: rgb(var(--ink-rgb)) !important;
+  }
+  .rough-border {
+    border-width: var(--border-width) !important;
+    border-color: rgb(var(--line-rgb)) !important;
+    break-inside: avoid;
+  }
+  section,
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+  @page {
+    margin: 14mm;
+  }
+}
