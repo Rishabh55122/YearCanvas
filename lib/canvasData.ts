@@ -5,6 +5,11 @@ import {
   MemoryAnchor,
   ThemePreset,
 } from '../types';
+import {
+  defaultVisionBoard,
+  migrateVisionBoard,
+  visionBoardHasContent,
+} from './visionBoard';
 
 /**
  * Pure data logic for YearCanvas: defaults, migration of old saved
@@ -82,6 +87,7 @@ export const getInitialData = (now: Date = new Date()): CanvasData => ({
   letter: '',
   letterAnchor: undefined,
   checkIn: { date: defaultCheckInDate(now), question: '' },
+  visionBoard: defaultVisionBoard(),
   style: getInitialStyle(),
 });
 
@@ -178,6 +184,8 @@ export function migrateCanvasData(raw: unknown, now: Date = new Date()): CanvasD
   const drains = asStringArray(energyMap.drainsEnergy);
   const notDoing = asStringArray(raw.notDoing);
 
+  const style = migrateStyle(raw.style);
+
   return {
     reflection: {
       worked: asString(reflection.worked),
@@ -211,7 +219,9 @@ export function migrateCanvasData(raw: unknown, now: Date = new Date()): CanvasD
       date: isValidIsoDate(checkIn.date) ? checkIn.date : base.checkIn.date,
       question: asString(checkIn.question),
     },
-    style: migrateStyle(raw.style),
+    // Pre-1.1 saves have no visionBoard; defaults inherit the canvas style.
+    visionBoard: migrateVisionBoard(raw.visionBoard, style.preset, style.typography),
+    style,
   };
 }
 
@@ -300,6 +310,7 @@ export function hasMeaningfulData(data: CanvasData): boolean {
   if (data.themeAnchor || data.letterAnchor) return true;
   if (data.priorityAnchors.some(Boolean)) return true;
   if (data.lifeAreas.some((a) => a.anchor)) return true;
+  if (visionBoardHasContent(data.visionBoard)) return true;
   return false;
 }
 

@@ -6,6 +6,7 @@ import Canvas from './components/Canvas';
 import OutroScreen from './components/OutroScreen';
 import StyleSelector from './components/StyleSelector';
 import WallpaperGenerator, { tokenVars } from './components/WallpaperGenerator';
+import VisionBoard from './components/VisionBoard';
 import { ExportBundle } from './components/ExportBundle';
 import {
   STORAGE_KEY,
@@ -38,6 +39,7 @@ const App: React.FC = () => {
   const [notice, setNotice] = useState('');
   const [finishWarning, setFinishWarning] = useState<string[] | null>(null);
   const [pendingImport, setPendingImport] = useState<CanvasData | null>(null);
+  const [visionBackTo, setVisionBackTo] = useState<AppState>(AppState.INTRO);
 
   const progress = useMemo(() => computeProgress(data), [data]);
 
@@ -113,6 +115,40 @@ const App: React.FC = () => {
     } else {
       setAppState(AppState.OUTRO);
     }
+  };
+
+  /**
+   * Open the vision board, seeding it from the canvas the first time:
+   * theme word, priorities, and any photo anchors already chosen.
+   * Standalone use (from the intro) works with an empty canvas too.
+   */
+  const openVisionBoard = (from: AppState) => {
+    setVisionBackTo(from);
+    setData((prev) => {
+      const board = prev.visionBoard;
+      const patch = { ...board };
+      if (!patch.themeText.trim() && prev.theme.trim()) patch.themeText = prev.theme.trim();
+      if (patch.prioritiesText.every((p) => !p.trim()) && prev.priorities.some((p) => p.trim())) {
+        patch.prioritiesText = patch.prioritiesText.map((_, i) => (prev.priorities[i] || '').trim());
+      }
+      if (patch.slots.every((slot) => !slot.image)) {
+        const anchorImages = [
+          prev.themeAnchor,
+          ...prev.priorityAnchors,
+          ...prev.lifeAreas.map((a) => a.anchor),
+          prev.letterAnchor,
+        ]
+          .filter((a) => a?.type === 'image')
+          .map((a) => a!.value);
+        if (anchorImages.length) {
+          patch.slots = patch.slots.map((slot, i) =>
+            anchorImages[i] ? { ...slot, image: anchorImages[i] } : slot,
+          );
+        }
+      }
+      return { ...prev, visionBoard: patch };
+    });
+    setAppState(AppState.VISION);
   };
 
   const handleBackup = () => {
@@ -194,6 +230,7 @@ const App: React.FC = () => {
           onContinue={() => setAppState(AppState.CANVAS)}
           onStartFresh={requestStartFresh}
           onImportFile={handleImportFile}
+          onOpenVisionBoard={() => openVisionBoard(AppState.INTRO)}
         />
       )}
 
@@ -225,6 +262,7 @@ const App: React.FC = () => {
             setShowResetConfirm(true);
           }}
           onOpenWallpaper={() => setAppState(AppState.WALLPAPER)}
+          onOpenVisionBoard={() => openVisionBoard(AppState.OUTRO)}
           onDownloadImages={() => setIsExporting(true)}
           onPrint={() => window.print()}
           onBackup={handleBackup}
@@ -236,6 +274,16 @@ const App: React.FC = () => {
 
       {appState === AppState.WALLPAPER && (
         <WallpaperGenerator data={data} onClose={() => setAppState(AppState.OUTRO)} />
+      )}
+
+      {appState === AppState.VISION && (
+        <VisionBoard
+          data={data}
+          onUpdate={handleUpdateData}
+          onBack={() => setAppState(visionBackTo)}
+          backLabel={visionBackTo === AppState.OUTRO ? 'Back to finish' : 'Back to start'}
+          saveError={saveError}
+        />
       )}
 
       {isExporting && (

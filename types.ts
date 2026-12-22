@@ -112,6 +112,41 @@ export interface CheckIn {
   question: string;
 }
 
+export type VisionTemplate = 'collage' | 'hero' | 'centre' | 'minimal';
+
+/** One image slot on the vision board. `image` is a data URL, '' when empty. */
+export interface VisionSlot {
+  image: string;
+  caption: string;
+  /** Zoom into the image when cropping to fill the slot, 1 = plain cover. */
+  scale: number;
+}
+
+/**
+ * Desktop vision-board wallpaper state. Stored inside CanvasData so it
+ * persists with the canvas and rides along in JSON backups.
+ */
+export interface VisionBoardData {
+  template: VisionTemplate;
+  /** Always 6 slots; templates use the first N. */
+  slots: VisionSlot[];
+  themeText: string;
+  affirmation: string;
+  prioritiesText: string[];
+  showTheme: boolean;
+  showPriorities: boolean;
+  showYear: boolean;
+  preset: ThemePreset;
+  typography: CanvasStyle['typography'];
+  /** Gap/padding in px at 1080p height; scaled to export height. */
+  gap: number;
+  /** Corner radius in px at 1080p height; scaled to export height. */
+  radius: number;
+  /** Darkness (0-0.85) of scrims behind text that sits on images. */
+  overlay: number;
+  resolutionId: string;
+}
+
 export interface CanvasData {
   reflection: Reflection;
   twoVersions: TwoVersionsOfYou;
@@ -131,6 +166,7 @@ export interface CanvasData {
   letter: string;
   letterAnchor?: MemoryAnchor;
   checkIn: CheckIn;
+  visionBoard: VisionBoardData;
   style: CanvasStyle;
 }
 
@@ -139,4 +175,5 @@ export enum AppState {
   CANVAS = 'CANVAS',
   OUTRO = 'OUTRO',
   WALLPAPER = 'WALLPAPER',
+  VISION = 'VISION',
 }

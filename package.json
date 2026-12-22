@@ -1,1 +1,30 @@
-{"dependencies":{"html2canvas":"^1.4.1","react":"^19.2.3","react-dom":"^19.2.3"},"description":"YearCanvas — a calm, private yearly-planning canvas. No signup, no cloud: your plan stays in your browser.","devDependencies":{"@types/react":"^19.2.0","@types/react-dom":"^19.2.0","@vitejs/plugin-react":"^5.0.0","autoprefixer":"^10.4.20","postcss":"^8.4.49","tailwindcss":"^3.4.17","typescript":"~5.8.2","vite":"^6.2.0","vitest":"^3.2.4"},"name":"yearcanvas","private":true,"scripts":{"build":"tsc --noEmit && vite build","dev":"vite","preview":"vite preview","test":"vitest run","typecheck":"tsc --noEmit"},"type":"module","version":"1.0.0"}
+{
+  "dependencies": {
+    "html2canvas": "^1.4.1",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "description": "YearCanvas \u2014 a calm, private yearly-planning canvas. No signup, no cloud: your plan stays in your browser.",
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.2.4"
+  },
+  "name": "yearcanvas",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "1.1.0"
+}

@@ -7,6 +7,7 @@ interface OutroScreenProps {
   onBack: () => void;
   onReset: () => void;
   onOpenWallpaper: () => void;
+  onOpenVisionBoard: () => void;
   onDownloadImages: () => void;
   onPrint: () => void;
   onBackup: () => void;
@@ -20,6 +21,7 @@ const OutroScreen: React.FC<OutroScreenProps> = ({
   onBack,
   onReset,
   onOpenWallpaper,
+  onOpenVisionBoard,
   onDownloadImages,
   onPrint,
   onBackup,
@@ -89,11 +91,14 @@ const OutroScreen: React.FC<OutroScreenProps> = ({
         )}
 
         <div className="space-y-3">
+          <button type="button" onClick={onOpenVisionBoard} className={primaryBtn}>
+            🖥️ Create Vision Board Wallpaper
+          </button>
           <button
             type="button"
             onClick={onDownloadImages}
             disabled={isExporting}
-            className={`${primaryBtn} ${isExporting ? 'opacity-60 cursor-wait' : ''}`}
+            className={`${secondaryBtn} ${isExporting ? 'opacity-60 cursor-wait' : ''}`}
           >
             {isExporting ? 'Generating your pages…' : 'Download Year Pages (5 Images)'}
           </button>

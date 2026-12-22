@@ -7,6 +7,7 @@ interface IntroScreenProps {
   onContinue: () => void;
   onStartFresh: () => void;
   onImportFile: (file: File) => void;
+  onOpenVisionBoard: () => void;
 }
 
 const STEPS = [
@@ -22,6 +23,7 @@ const IntroScreen: React.FC<IntroScreenProps> = ({
   onContinue,
   onStartFresh,
   onImportFile,
+  onOpenVisionBoard,
 }) => {
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -77,6 +79,19 @@ const IntroScreen: React.FC<IntroScreenProps> = ({
               Start my year
             </button>
           )}
+
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={onOpenVisionBoard}
+              className="w-full sm:w-auto border-2 border-line bg-card text-ink px-8 py-3 rounded-full hand-title text-xl hover:bg-cardMuted transition-colors"
+            >
+              🖥️ Make a vision board wallpaper
+            </button>
+            <p className="text-sm text-inkMuted mt-2">
+              For your laptop or computer screen — no need to fill the canvas first.
+            </p>
+          </div>
 
           <p className="text-sm text-inkMuted pt-2">
             Takes about 15–20 minutes. No signup, no cloud: everything you write
